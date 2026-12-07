@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Council Jeopardy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-area">
+      <div class="board-frame">
+        <div id="board" class="board" aria-label="Jeopardy game board"></div>
+      </div>
+      <button id="finalClueButton" class="final-clue-button" type="button" hidden>
+        <span>FINAL CLUE</span>
+        <strong>DOUBLE OR NOTHING</strong>
+      </button>
+
+      <aside class="score-panel">
+        <h2>Contestants</h2>
+        <div id="players" class="players"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="clueModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="clue-card" role="dialog" aria-modal="true" aria-labelledby="clueCategory">
+      <button id="closeModal" class="close-button" aria-label="Close clue">×</button>
+      <div class="clue-meta"><span id="clueCategory"></span><span id="clueValue"></span></div>
+      <h1 id="clueText"></h1>
+      <div id="questionMedia" class="question-media"></div>
+      <div id="visibleHints" class="visible-hints"></div>
+      <div id="bonusPrizeArea" class="bonus-prize-area" hidden></div>
+      <div id="answerArea" class="answer-area">
+        <button id="revealAnswer" class="reveal-button">Reveal answer</button>
+        <p id="answerText" class="answer-text"></p>
+        <div id="answerMedia" class="answer-media"></div>
+        <div id="scoreControls" class="score-controls"></div>
+        <button id="skipClue" class="skip-button" type="button">Skip clue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="itemDraftModal" class="item-draft-modal" aria-hidden="true">
+    <div class="item-draft-backdrop"></div>
+    <div class="item-draft-card" role="dialog" aria-modal="true" aria-labelledby="itemDraftTitle">
+      <p class="item-draft-kicker">Choose starting item</p>
+      <h2 id="itemDraftTitle">Player 1</h2>
+      <p class="item-draft-turn">Player 1 chooses first</p>
+      <div id="itemChoices" class="item-choices"></div>
+    </div>
+  </div>
+
+  <div id="itemTargetModal" class="item-target-modal" aria-hidden="true">
+    <div class="item-target-backdrop"></div>
+    <div class="item-target-card" role="dialog" aria-modal="true">
+      <h2 id="itemTargetTitle">Choose a player</h2>
+      <div id="itemTargetChoices" class="item-target-choices"></div>
+      <button id="cancelItemTarget" class="item-target-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div id="itemDiscardModal" class="item-discard-modal" aria-hidden="true">
+    <div class="item-discard-backdrop"></div>
+    <div class="item-discard-card" role="dialog" aria-modal="true">
+      <p class="item-draft-kicker">You won an item</p>
+      <h2 id="itemDiscardTitle">Choose one to keep</h2>
+      <div id="itemDiscardChoices" class="item-discard-choices"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
